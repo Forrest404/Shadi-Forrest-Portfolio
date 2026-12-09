@@ -36,15 +36,19 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'forrestos',
-    name: 'Forrest OS',
+    id: 'elo',
+    name: 'ELO Operator Trainer',
     summary:
-      'The operating system for the Forrest Phone, a handheld built on an ESP32 touchscreen board. It has a tiled home screen, 20+ apps, a plain-text browser and SD storage.',
-    stack: 'C++, ESP32',
-    stars: stars.ForrestOS,
-    details: ['Apps include weather, browser, clock, calculator and settings, and you can pin your own web tiles to the home screen.'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Forrest404/ForrestOS' }],
-    images: [{ src: '/img/forrestos.avif', alt: 'The Forrest Phone, a handheld with a tiled Forrest OS home screen of app icons' }],
+      'A practice simulator for driving the ELO robot round a kitchen, in a browser or on a Meta Quest. You tidy up, fold a rag and open the fridge, and it scores you.',
+    stack: 'TypeScript, three.js, WebXR, MuJoCo, Blender',
+    details: [
+      'The kitchen is a Blender scene baked into lightmaps, with openable doors and drawers. The robot is rebuilt from its CAD. On a Mac the physics runs in MuJoCo and the headset only draws the scene.',
+    ],
+    links: [
+      { label: 'Try it', href: 'https://elo-kitchen-trainer.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Forrest404/elo-operator-trainer' },
+    ],
+    images: [{ src: '/img/elo.avif', alt: 'A rendered modern kitchen with sage green cupboards, a marble-topped island and a few cups and fruit on it' }],
   },
   {
     id: 'glasses',
@@ -58,25 +62,6 @@ export const projects: Project[] = [
     ],
     links: [],
     images: [{ src: '/img/glasses.avif', alt: 'The clip-on HUD prototype fixed to the arm of a pair of black glasses, with a clear glass angled out in front' }],
-  },
-  {
-    id: 'sumo',
-    name: 'Sumo robot',
-    summary:
-      'A robot I built that won a robotics sumo hackathon. It finds the other robot with ultrasonic sensors and pushes it out of the ring.',
-    stack: 'Arduino, C++, 3D printing',
-    details: ['It has a 3D-printed body and scoop, ultrasonic sensors for eyes, and cardboard arms.'],
-    links: [],
-    images: [{ src: '/img/sumo.avif', alt: 'A small green robot with two ultrasonic sensors for eyes, a yellow scoop at the front and red cardboard arms, held up in a workshop' }],
-  },
-  {
-    id: 'drone',
-    name: 'FPV drone',
-    summary: 'A drone I built in my hotel room while travelling around China.',
-    stack: 'FPV, carbon fibre, LiPo',
-    details: ['It has a carbon-fibre frame, four motors with three-blade props, a camera on the front and a 3-cell LiPo battery.'],
-    links: [],
-    images: [{ src: '/img/drone.avif', alt: 'A carbon-fibre drone with four teal three-blade propellers and a camera on the front, on a concrete floor while a hand tightens a motor nut with a wrench' }],
   },
   {
     id: 'firesim',
@@ -95,24 +80,67 @@ export const projects: Project[] = [
     images: [{ src: '/img/firesim.avif', alt: 'A simulated wildfire spreading across forested hills above a town, drawn as a red and yellow overlay with burnt ground behind it' }],
   },
   {
-    id: 'vision',
-    name: 'FaceVision',
+    id: 'rubicon',
+    name: 'Rubicon',
     summary:
-      'Face recognition and real-time object segmentation from your camera, all offline. Detection, embeddings and the face database stay on your machine.',
-    stack: 'Python, OpenCV, YOLO11-seg, FastSAM',
-    stars: stars.vision,
-    details: ['The web interface does live recognition, enrolls people from photos, identifies faces in an image, and searches stored photos by face.'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Forrest404/vision' }],
+      'An invite-only professional network for Rubicon Group members. Profiles, a members-only feed, connections, private messages and groups.',
+    stack: 'TypeScript, Next.js, Supabase',
+    details: [
+      'You apply with an email and an admin sends an invite. Each profile is public, unlisted or private, and the database rules are tested before every change.',
+    ],
+    links: [{ label: 'rubicongroup.app', href: 'https://rubicongroup.app' }],
     images: [],
   },
   {
-    id: 'whisper',
-    name: 'Whisper Board',
-    summary: 'Anonymous boards for schools. Sign in with a school email and you get a board only your school can see.',
-    stack: 'TypeScript',
-    details: ['Posts expire after 48 hours. Author IDs stay on the server for moderation and are never sent to other users.'],
-    links: [{ label: 'whisperboard.uk', href: 'https://www.whisperboard.uk' }],
-    images: [{ src: '/img/whisper.avif', alt: 'The Whisper Board sign-in page: a school email field under the title Say it anonymously' }],
+    id: 'forrestos',
+    name: 'Forrest OS',
+    summary:
+      'The operating system for the Forrest Phone, a handheld built on an ESP32 touchscreen board. It has a tiled home screen, 20+ apps, a plain-text browser and SD storage.',
+    stack: 'C++, ESP32',
+    stars: stars.ForrestOS,
+    details: ['Apps include weather, browser, clock, calculator and settings, and you can pin your own web tiles to the home screen.'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Forrest404/ForrestOS' }],
+    images: [{ src: '/img/forrestos.avif', alt: 'The Forrest Phone, a handheld with a tiled Forrest OS home screen of app icons' }],
+  },
+  {
+    id: 'sumo',
+    name: 'Sumo robot',
+    summary:
+      'A robot I built that won a robotics sumo hackathon. It finds the other robot with ultrasonic sensors and pushes it out of the ring.',
+    stack: 'Arduino, C++, 3D printing',
+    details: ['It has a 3D-printed body and scoop, ultrasonic sensors for eyes, and cardboard arms.'],
+    links: [],
+    images: [{ src: '/img/sumo.avif', alt: 'A small green robot with two ultrasonic sensors for eyes, a yellow scoop at the front and red cardboard arms, held up in a workshop' }],
+  },
+  {
+    id: 'makiina',
+    name: 'Makiina motor app',
+    summary:
+      'A web app for bench-testing a Makiina robot actuator over USB CAN. A slider moves the shaft, and you can repeat a move between two positions or run stress tests.',
+    stack: 'Python, CAN bus',
+    details: [
+      'A live dashboard shows position, speed, current and temperature, and every run is recorded to a CSV with graphs of anything that went wrong.',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Forrest404/makiina-motor-app' },
+      { label: 'Page', href: 'https://forrest404.github.io/makiina-motor-app/' },
+    ],
+    images: [{ src: '/img/makiina.avif', alt: 'The motor dashboard: tiles for position, speed and current, and line graphs of a shaft moving back and forth' }],
+  },
+  {
+    id: 'moodle',
+    name: 'Read Moodle',
+    summary:
+      'Ask your AI agent about your Moodle: deadlines, assignment briefs, readings, grades, and a daily briefing and coursework plan. It is read-only and built for UCL.',
+    stack: 'Python, shell, Moodle API',
+    details: [
+      'You paste one line into your agent and it installs itself. It uses the Moodle API with a key kept in your Keychain, so there is no browser scraping.',
+    ],
+    links: [
+      { label: 'Site', href: 'https://readmoodle.github.io' },
+      { label: 'GitHub', href: 'https://github.com/Forrest404/read-moodle-skill' },
+    ],
+    images: [],
   },
   {
     id: 'notes',
@@ -126,14 +154,5 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/Forrest404/forrest-notes' },
     ],
     images: [{ src: '/img/notes.avif', alt: 'A Forrest Notes Markdown note: a one-line summary, the cleaned-up text and a collapsed original transcript' }],
-  },
-  {
-    id: 'infonest',
-    name: 'InfoNest',
-    summary: 'An AI knowledge base for teams. It answers questions from your documents and shows the passages it used and how confident it is.',
-    stack: 'TypeScript, pgvector, RAG',
-    details: ['It\'s part of a longer experiment: build a complete product in five months, then see whether it can actually be sold.'],
-    links: [{ label: 'infonest.app', href: 'https://infonest.app' }],
-    images: [{ src: '/img/infonest.avif', alt: 'The InfoNest home page, headed Your Intelligence Infrastructure' }],
   },
 ];
