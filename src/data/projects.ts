@@ -151,6 +151,6 @@ export const projects: Project[] = [
     stars: stars.vision,
     details: ['The web interface does live recognition, enrolls people from photos, identifies faces in an image, and searches stored photos by face.'],
     links: [{ label: 'GitHub', href: 'https://github.com/Forrest404/vision' }],
-    images: [],
+    images: [{ src: '/img/vision.avif', alt: 'FaceVision live view: a face outlined with a box labelled Shadi 0.83, the name and match score' }],
   },
 ];
