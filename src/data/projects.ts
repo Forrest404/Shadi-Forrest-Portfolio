@@ -48,7 +48,7 @@ export const projects: Project[] = [
       { label: 'Try it', href: 'https://elo-kitchen-trainer.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/Forrest404/elo-operator-trainer' },
     ],
-    images: [{ src: '/img/elo.avif', alt: 'A rendered modern kitchen with sage green cupboards, a marble-topped island and a few cups and fruit on it' }],
+    images: [{ src: '/img/elo.avif', alt: 'The ELO robot, white and orange on a round base, at a marble kitchen island with sage green cupboards behind it and a task list floating at the left' }],
   },
   {
     id: 'glasses',
@@ -89,7 +89,7 @@ export const projects: Project[] = [
       'You apply with an email and an admin sends an invite. Each profile is public, unlisted or private, and the database rules are tested before every change.',
     ],
     links: [{ label: 'rubicongroup.app', href: 'https://rubicongroup.app' }],
-    images: [],
+    images: [{ src: '/img/rubicon.avif', alt: 'The Rubicon front page: a member login box beside a box about applying, under the title Rubicon' }],
   },
   {
     id: 'forrestos',
@@ -140,19 +140,17 @@ export const projects: Project[] = [
       { label: 'Site', href: 'https://readmoodle.github.io' },
       { label: 'GitHub', href: 'https://github.com/Forrest404/read-moodle-skill' },
     ],
-    images: [],
+    images: [{ src: '/img/moodle.avif', alt: 'The Read Moodle site: the headline Ask your AI agent what\'s on your Moodle beside an example brief summary' }],
   },
   {
-    id: 'notes',
-    name: 'Forrest Notes',
+    id: 'vision',
+    name: 'FaceVision',
     summary:
-      'Hold a button, talk, let go. A few seconds later a tidy Markdown note is in your Obsidian vault, with the raw transcript kept underneath.',
-    stack: 'C, ESP32-S3, Whisper, GPT',
-    stars: stars['forrest-notes'],
-    details: ['It\'s built on the original Pala Note firmware. The device, drivers and recording engine are its author\'s work; I added the AI clean-up and the GitHub sync.'],
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Forrest404/forrest-notes' },
-    ],
-    images: [{ src: '/img/notes.avif', alt: 'A Forrest Notes Markdown note: a one-line summary, the cleaned-up text and a collapsed original transcript' }],
+      'Face recognition and real-time object segmentation from your camera, all offline. Detection, embeddings and the face database stay on your machine.',
+    stack: 'Python, OpenCV, YOLO11-seg, FastSAM',
+    stars: stars.vision,
+    details: ['The web interface does live recognition, enrolls people from photos, identifies faces in an image, and searches stored photos by face.'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Forrest404/vision' }],
+    images: [],
   },
 ];
